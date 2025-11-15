@@ -1,0 +1,26 @@
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{
+    "email": "leonardo@example.com",
+    "password":"abc123"
+}
+
+###
+
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+    "email": "leonardo@example.com",
+    "password":"abc123"
+}
+
+###
+
+POST http://localhost:3001/auth/refresh
+Content-Type: application/json
+
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0M2EwNjUzNi0wOTUxLTRlNTktODc3NS0yOTMyZDE1NTkyNDUiLCJlbWFpbCI6Imxlb25hcmRvQGV4YW1wbGUuY29tIiwiaWF0IjoxNzYzMTc3NTEyLCJleHAiOjE3NjMxNzg0MTJ9.h00fwE60J2pSXnPNoj_Tefwg3DiQEbwCam4eW2xa0z8"
+}

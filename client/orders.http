@@ -1,0 +1,20 @@
+@orderId = 1
+
+POST http://localhost:3003/orders
+Content-Type: application/json
+
+{
+    "userId": "1",
+    "items": [
+        {
+            "productId": 1,
+            "qty": 1
+        }
+    ],
+    "paymentInfo": "info"
+}
+
+###
+
+GET http://localhost:3003/orders/{{orderId}}
+Content-Type: application/json
