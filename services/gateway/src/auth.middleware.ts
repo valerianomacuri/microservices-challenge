@@ -3,17 +3,25 @@ import { Request, Response, NextFunction } from 'express';
 import { envs } from './envs';
 
 export const publicPaths = [
+  // 1. Salud y métricas
   '/health',
+
+  // 2. Autenticación (solo POST)
+  { url: '/api/auth/login', methods: ['POST'] },
+  { url: '/api/auth/register', methods: ['POST'] },
+  { url: '/api/auth/refresh', methods: ['POST'] },
+
+  // 3. Recursos públicos de solo lectura
+  { url: '/api/products', methods: ['GET'] },
+  { url: '/api/products/:id', methods: ['GET'] },
+
+  // 4. GraphQL (si aplica)
   '/graphql',
-  '/api/auth/login',
-  '/api/auth/register',
-  '/api/products',
 ];
 
 export const jwtMiddleware = expressjwt({
   secret: envs.jwtSecret,
   algorithms: ['HS256'],
-  credentialsRequired: false, // Permite pasar sin token
 }).unless({ path: publicPaths });
 
 export const errorHandler = (

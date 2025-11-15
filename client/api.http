@@ -1,3 +1,7 @@
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYjM0N2RmYi0wNmRmLTQ0MzEtYWQ0OS1kNzUyY2FkMDE0NGIiLCJlbWFpbCI6Imxlb25hcmRvQGV4YW1wbGUuY29tIiwiaWF0IjoxNzYzMjI5MjAxLCJleHAiOjE3NjMyMzAxMDF9.fn_C5RiSqXuB32ONjckcxqFkpLwxuV1sPNK6Bb6i_SQ
+
+###
+
 GET http://localhost:3000/health
 
 ###
@@ -35,4 +39,15 @@ Content-Type: application/json
 
 {
   "query": "query { products { id name price } }"
+}
+
+###
+
+POST http://localhost:3000/api/products
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Laptop Gamer",
+  "price": 1500
 }

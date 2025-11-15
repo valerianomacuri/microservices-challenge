@@ -14,7 +14,6 @@ const CACHE_TTL = 60 * 5; // 5 minutos
 router.get('/', async (req: Request, res: Response) => {
   const { page = '1', limit = '10', name } = req.query;
   const cacheKey = `products:${page}:${limit}:${name || ''}`;
-
   // Revisar cache primero
   const cached = await redis.get(cacheKey);
   if (cached) return res.json(JSON.parse(cached));
