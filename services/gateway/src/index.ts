@@ -1,69 +1,68 @@
 import express from 'express';
 import morgan from 'morgan';
-import { createProxyMiddleware } from 'http-proxy-middleware';
-import { expressjwt } from 'express-jwt';
+import helmet from 'helmet';
+import cors from 'cors';
 import { envs } from './envs';
+import { proxyRoutes } from './proxy.config';
+import { setupProxyMiddleware } from './proxy.middleware';
+import { errorHandler, jwtMiddleware } from './auth.middleware';
 
 const app = express();
+
+// ===== Security & Logging =====
+app.use(helmet());
 app.use(morgan('combined'));
 
-// --- JWT Authentication middleware ---
-const checkJwt = expressjwt({
-  secret: envs.jwtSecret,
-  algorithms: ['HS256'],
-}).unless({
-  path: [
-    '/health',
-    '/graphql',
-    '/api/auth/login',
-    '/api/auth/register',
-    '/api/products',
-  ],
-}); // Public endpoints
+// ===== Health Check =====
+app.get('/health', (_, res) => {
+  res.json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    services: proxyRoutes.map((r) => ({
+      path: r.path,
+      description: r.description,
+      requiresAuth: r.requiresAuth,
+    })),
+  });
+});
 
-app.use(checkJwt);
+// ===== Authentication =====
+app.use(jwtMiddleware);
 
-// --- Health check ---
-app.get('/health', (_, res) => res.json({ ok: true }));
+// ===== Proxy Routes =====
+setupProxyMiddleware(app);
 
-// --- GraphQL route proxy (Catalog) ---
-app.use(
-  '/graphql',
-  createProxyMiddleware({
-    target: envs.catalogServiceUrl, // dinámico desde envs
-    changeOrigin: true,
-    pathRewrite: { '^/graphql': '/graphql' },
-  }),
-);
+// ===== Error Handler =====
+app.use(errorHandler);
 
-// --- REST API routes proxy ---
-app.use(
-  '/api/auth',
-  createProxyMiddleware({
-    target: envs.authServiceUrl, // dinámico desde envs
-    changeOrigin: true,
-    pathRewrite: { '^/api': '' },
-  }),
-);
+// ===== 404 Handler =====
+app.use((req, res) => {
+  res.status(404).json({
+    error: 'Not Found',
+    message: `Route ${req.method} ${req.url} not found`,
+    availableRoutes: proxyRoutes.map((r) => r.path),
+  });
+});
 
-app.use(
-  '/api/products',
-  createProxyMiddleware({
-    target: envs.catalogServiceUrl, // dinámico desde envs
-    changeOrigin: true,
-    pathRewrite: { '^/api': '' },
-  }),
-);
-
-app.use(
-  '/api/orders',
-  createProxyMiddleware({
-    target: envs.ordersServiceUrl, // dinámico desde envs
-    changeOrigin: true,
-    pathRewrite: { '^/api': '' },
-  }),
-);
-
-// --- Start Gateway ---
+// ===== Start Server =====
 const port = envs.gatewayPort;
-app.listen(port, () => console.log(`Gateway listening on ${port}`));
+
+const server = app.listen(port, () => {
+  console.log('='.repeat(50));
+  console.log('🚀 API Gateway Started Successfully');
+  console.log('='.repeat(50));
+  console.log(`📍 Port: ${port}`);
+  console.log(`🌍 Environment: ${envs.nodeEnv}`);
+  console.log(`🔒 JWT Validation: Enabled`);
+  console.log('='.repeat(50));
+});
+
+// Graceful shutdown
+process.on('SIGTERM', () => {
+  console.log('\n[Shutdown] Received SIGTERM, closing server gracefully...');
+  server.close(() => {
+    console.log('[Shutdown] Server closed');
+    process.exit(0);
+  });
+});

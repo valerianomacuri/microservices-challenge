@@ -3,6 +3,7 @@ import * as env from 'env-var';
 
 // Validación de variables de entorno
 export const envs = {
+  nodeEnv: env.get('NODE_ENV').required().asString(),
   gatewayPort: env.get('GATEWAY_PORT').required().asPortNumber(),
   authServiceUrl: env.get('AUTH_SERVICE_URL').required().asUrlString(),
   catalogServiceUrl: env.get('CATALOG_SERVICE_URL').required().asUrlString(),
