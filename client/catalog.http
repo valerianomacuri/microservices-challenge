@@ -1,9 +1,8 @@
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkYjM0N2RmYi0wNmRmLTQ0MzEtYWQ0OS1kNzUyY2FkMDE0NGIiLCJlbWFpbCI6Imxlb25hcmRvQGV4YW1wbGUuY29tIiwiaWF0IjoxNzYzMjI5MjAxLCJleHAiOjE3NjMyMzAxMDF9.fn_C5RiSqXuB32ONjckcxqFkpLwxuV1sPNK6Bb6i_SQ
-@catalogId = 69185b97cc0dd1504eaa64a0
+@catalogId = 6926d8e4a61014942d103322
 
 ###
 
-POST http://localhost:3002/graphql
+POST {{baseUrl}}/graphql
 Content-Type: application/json
 
 {
@@ -12,7 +11,7 @@ Content-Type: application/json
 
 ###
 
-POST http://localhost:3002/graphql
+POST {{baseUrl}}/graphql
 Content-Type: application/json
 
 {
@@ -21,7 +20,7 @@ Content-Type: application/json
 
 ###
 
-POST http://localhost:3002/graphql
+POST {{baseUrl}}/graphql
 Content-Type: application/json
 
 {
@@ -30,7 +29,7 @@ Content-Type: application/json
 
 ###
 
-POST http://localhost:3002/graphql
+POST {{baseUrl}}/graphql
 Content-Type: application/json
 
 {
@@ -39,7 +38,7 @@ Content-Type: application/json
 
 ###
 
-GET http://localhost:3002/products
+GET {{baseUrl}}/api/products
   ?page=1
   &limit=10
   &name=laptop
@@ -48,7 +47,7 @@ Content-Type: application/json
 
 ###
 
-POST http://localhost:3002/products
+POST {{baseUrl}}/api/products
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -59,7 +58,7 @@ Authorization: Bearer {{accessToken}}
 
 ###
 
-PUT http://localhost:3002/products/{{catalogId}}
+PUT {{baseUrl}}/api/products/{{catalogId}}
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 

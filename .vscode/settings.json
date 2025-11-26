@@ -1,0 +1,12 @@
+{
+  "rest-client.environmentVariables": {
+    "$shared": {},
+    "local": {
+      "baseUrl": "http://localhost:3000",
+      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlZDBhODU0ZC01YjA5LTRmZGQtYmRmYy04ZWFhMGFmNzQxOGMiLCJlbWFpbCI6Imxlb25hcmRvQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0MTUzNDI4LCJleHAiOjE3NjQxNTQzMjh9.FE3XWXuAFaBwWFBA7lu7mQvpWWqhJv06lqjKtIziTkU"
+    },
+    "prod": {
+      "baseUrl": "https://api.prod.tudominio.com/api"
+    }
+  }
+}

@@ -1,7 +1,10 @@
 @orderId = 1
 
-POST http://localhost:3003/orders
+###
+
+POST {{baseUrl}}/api/orders
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 {
     "userId": "1",
@@ -16,5 +19,6 @@ Content-Type: application/json
 
 ###
 
-GET http://localhost:3003/orders/{{orderId}}
+GET {{baseUrl}}/api/orders/{{orderId}}
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
