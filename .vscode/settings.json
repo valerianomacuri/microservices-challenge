@@ -3,7 +3,7 @@
     "$shared": {},
     "local": {
       "baseUrl": "http://localhost:3000",
-      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlZDBhODU0ZC01YjA5LTRmZGQtYmRmYy04ZWFhMGFmNzQxOGMiLCJlbWFpbCI6Imxlb25hcmRvQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0MTUzNDI4LCJleHAiOjE3NjQxNTQzMjh9.FE3XWXuAFaBwWFBA7lu7mQvpWWqhJv06lqjKtIziTkU"
+      "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlZDBhODU0ZC01YjA5LTRmZGQtYmRmYy04ZWFhMGFmNzQxOGMiLCJlbWFpbCI6Imxlb25hcmRvQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0NTU2OTc1LCJleHAiOjE3NjQ1NTc4NzV9.XJfEZsTuP-4bp8Jn8JJKrydB2UwNwguFHbQPeE2_FeM"
     },
     "prod": {
       "baseUrl": "https://api.prod.tudominio.com/api"

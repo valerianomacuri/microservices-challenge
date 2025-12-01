@@ -19,6 +19,8 @@
   "dependencies": {
     "@graphql-tools/merge": "^9.1.5",
     "@prisma/client": "^6.19.0",
+    "@sentry/node": "^10.27.0",
+    "@sentry/profiling-node": "^10.27.0",
     "amqplib": "^0.10.9",
     "apollo-server-express": "^3.13.0",
     "axios": "^1.13.2",

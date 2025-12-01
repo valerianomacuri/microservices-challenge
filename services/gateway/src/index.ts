@@ -1,3 +1,4 @@
+import './instrument';
 import express from 'express';
 import morgan from 'morgan';
 import helmet from 'helmet';
@@ -6,6 +7,7 @@ import { envs } from './envs';
 import { proxyRoutes } from './proxy.config';
 import { setupProxyMiddleware } from './proxy.middleware';
 import { errorHandler, jwtMiddleware } from './auth.middleware';
+import * as Sentry from '@sentry/node';
 
 const app = express();
 
@@ -32,6 +34,9 @@ app.use(jwtMiddleware);
 
 // ===== Proxy Routes =====
 setupProxyMiddleware(app);
+
+// ✅ HANDLER OFICIAL V10 (OBLIGATORIO)
+Sentry.setupExpressErrorHandler(app);
 
 // ===== Error Handler =====
 app.use(errorHandler);

@@ -9,4 +9,5 @@ export const envs = {
   catalogServiceUrl: env.get('CATALOG_SERVICE_URL').required().asUrlString(),
   ordersServiceUrl: env.get('ORDERS_SERVICE_URL').required().asUrlString(),
   jwtSecret: env.get('JWT_SECRET').required().asString(),
+  sentryDsn: env.get('SENTRY_DSN').required().asUrlString(),
 };
